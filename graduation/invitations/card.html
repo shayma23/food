@@ -1,66 +1,36 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
-@font-face{font-family:Ruqaa;src:url(fonts/ArefRuqaa-Regular.ttf)}
-@font-face{font-family:Ruqaa;font-weight:700;src:url(fonts/ArefRuqaa-Bold.ttf)}
-@font-face{font-family:Amiri;src:url(fonts/Amiri-Regular.ttf)}
-@font-face{font-family:Amiri;font-weight:700;src:url(fonts/Amiri-Bold.ttf)}
-@font-face{font-family:Quran;src:url(fonts/AmiriQuran-Regular.ttf)}
-*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden}
-#c{position:relative;width:1080px;height:1350px;background:#2c5640}
-svg{position:absolute;inset:0}
-#t{position:absolute;left:190px;right:190px;top:188px;text-align:center;color:#24493a;font-family:Amiri}
-.logo{width:124px;height:124px;margin:0 auto;border:2px dashed #b98a2f;border-radius:50%;color:#96701f;font-size:20px;line-height:1.35;display:flex;align-items:center;justify-content:center}
-.v{font-family:Quran;font-size:36px;color:#96701f;line-height:1.9;margin-top:8px}
-.org{font-family:Ruqaa;font-weight:700;font-size:62px;line-height:1.5;margin-top:2px}
-.sub{font-size:29px;color:#4d6a5c;line-height:1.4}
-.p{font-size:36px;line-height:1.6;margin-top:18px}
-.role{font-size:38px;color:#b4604f;font-weight:700;line-height:1.5}
-.name{font-family:Ruqaa;font-weight:700;line-height:1.6;white-space:nowrap;display:inline-block;background:linear-gradient(100deg,#8a611a,#c4932f 25%,#9a6f1f 48%,#d0a044 68%,#86601a);-webkit-background-clip:text;color:transparent;padding:0 20px}
-.nb{height:180px;display:flex;align-items:center;justify-content:center}
-.rule{width:330px;height:2px;margin:2px auto 0;background:linear-gradient(90deg,transparent,#b98a2f,transparent)}
-.ev{font-family:Ruqaa;font-weight:700;font-size:52px;line-height:1.5}
-.info{display:flex;justify-content:center;margin-top:26px}
-.info div{width:205px;font-size:31px;line-height:1.45;font-weight:700}
-.info div+div{border-right:1.5px solid #c9a558}
-.info small{display:block;font-weight:400;font-size:26px;color:#96701f}
-</style><div id="c"><svg id="s" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"></svg><div id="t"></div></div>
-<script>
+@font-face{font-family:Alex;src:url(fonts/Alexandria.ttf);font-weight:100 900}
+@font-face{font-family:Sch;src:url(fonts/ScheherazadeNew-Bold.ttf)}
+@font-face{font-family:Ruqaa;src:url(fonts/ArefRuqaa-Bold.ttf)}
+@font-face{font-family:Mirza;src:url(fonts/Mirza-Bold.ttf)}
+:root{--g:#1f4a39;--rose:#b2584a;--gold:#a67a2a}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden}
+#c{position:relative;width:1080px;height:1920px;background:#f7f1e8 center/100% 100%;font-family:Alex;color:var(--g);text-align:center}
+#c>*{position:absolute}
+.logo{width:330px;top:72px;left:375px}
+.role{top:296px;left:0;right:0;font-size:31px;font-weight:400}
+.nb{top:346px;left:0;right:0;height:156px;display:flex;align-items:center;justify-content:center}
+.name{white-space:nowrap;line-height:1.5;color:var(--rose);font-family:Mirza}
+.pat{top:530px;left:0;right:0;font-size:26px;font-weight:300}
+.pat b{font-weight:600;color:var(--gold);font-size:30px;margin-right:10px}
+.body{top:612px;left:0;right:0;font-size:32px;font-weight:300;line-height:1.75}
+.body b{font-weight:600}
+.title{top:742px;left:120px;width:840px;height:237px;filter:drop-shadow(0 4px 5px #8a611a33)}
+.title i{position:absolute;inset:0;background:linear-gradient(102deg,#8a5f17,#c8983a 14%,#a37322 27%,#e2bd68 41%,#a87826 54%,#93671b 66%,#d9b055 80%,#94681c);-webkit-mask:var(--t) center/contain no-repeat}
+.info{top:1014px;left:110px;right:110px;display:flex}
+.info div{flex:1;font-size:28px;font-weight:600;line-height:1.5}.info div+div{border-right:1.5px solid #cda75d77}
+.info svg{display:block;margin:0 auto 6px;width:42px;height:42px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.info span{display:block;font-weight:300;font-size:25px}
+.rules{top:1814px;left:0;right:0;font-size:24px;font-weight:300}
+.rules b{font-weight:600}.rules i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin:0 16px 5px}
+</style><div id="c"></div><script>
+const I={d:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10H21M8 3V7M16 3V7M8 14H8.01M12 14H12.01M16 14H16.01M8 17.5H8.01M12 17.5H12.01"/></svg>',t:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L15.2 14"/></svg>',p:'<svg viewBox="0 0 24 24"><path d="M12 21.5C8 17 5 13.6 5 9.8a7 7 0 0 1 14 0C19 13.6 16 17 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg>'};
 function draw(d){
-let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+R()*(b-a);
-const arch=(m)=>{const l=120+m,r=960-m,t=70+m*1.25,b=1270-m,s=470;return `M${l} ${b}L${l} ${s}C${l} ${s-190} ${540-190+m*.4} ${t+130} 540 ${t}C${540+190-m*.4} ${t+130} ${r} ${s-190} ${r} ${s}L${r} ${b}Z`};
-// eight-point star lattice, faint, on the green
-let lat='';for(let y=0;y<=1350;y+=90)for(let x=0;x<=1080;x+=90){lat+=`<g transform="translate(${x} ${y})"><rect x="-23" y="-23" width="46" height="46"/><rect x="-23" y="-23" width="46" height="46" transform="rotate(45)"/><path d="M32.5 0H57.5M0 32.5V57.5"/></g>`}
-let stems='',leaves='',fl='';
-const leaf=(x,y,a,s,f)=>{leaves+=`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C10 -13 32 -14 48 0C32 12 10 11 0 0Z" fill="url(#${f})"/><path d="M3 0Q24 -3 44 0" stroke="#f6dfa0" stroke-opacity=".55" stroke-width="1" fill="none"/></g>`};
-const flower=(x,y,s,rot)=>{let p='';for(let k=0;k<5;k++)p+=`<path transform="rotate(${k*72+rr(-4,4)})" d="M0 0C-21 -13 -23 -39 -7 -45Q0 -39 7 -45C23 -39 21 -13 0 0Z" fill="url(#pk)" stroke="#c77f70" stroke-opacity=".45" stroke-width=".7"/>`;
- let st='';for(let k=0;k<11;k++){const a=k*Math.PI*2/11,l=rr(11,18);st+=`<path d="M0 0L${Math.cos(a)*l} ${Math.sin(a)*l}" stroke="#b98a2f" stroke-width="1"/><circle cx="${Math.cos(a)*l}" cy="${Math.sin(a)*l}" r="2.1" fill="#e6bd5c"/>`}
- fl+=`<g filter="url(#sh)" transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${p}${st}<circle r="4.5" fill="#a87a26"/></g>`};
-const bud=(x,y,s,a)=>{fl+=`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 6C-13 -3 -10 -23 0 -29C10 -23 13 -3 0 6Z" fill="url(#pk)"/><path d="M-9 -4Q0 9 9 -4Q5 11 0 11Q-5 11 -9 -4Z" fill="url(#lg)"/></g>`};
-function branch(x,y,a,len,w,depth,cur){let n=Math.round(len/15),px=x,py=y;
- for(let i=0;i<n;i++){const k=i/n;a+=cur+rr(-3,3);const nx=px+Math.cos(a*Math.PI/180)*15,ny=py+Math.sin(a*Math.PI/180)*15;
-  stems+=`<path d="M${px} ${py}L${nx} ${ny}" stroke-width="${Math.max(1.4,w*(1-k*.8))}"/>`;px=nx;py=ny;
-  if(i>1&&i%2==0)leaf(px,py,a+(i%4?48:-48)+rr(-12,12),rr(.55,.95)*(depth?0.8:1),R()<.42?'gd':'lg');
-  if(depth==0&&i>3&&i%5==0)branch(px,py,a+(i%2?42:-42),rr(70,130),w*.45,1,(i%2?-2:2));
- } depth?(R()<.55?flower(px,py,rr(.5,.75),rr(0,72)):bud(px,py,rr(.8,1.1),a+90)):bud(px,py,1.1,a+90)}
-branch(40,1370,-92,820,13,0,.12);
-branch(60,1330,-12,330,8,0,-.2);
-[[118,1238,1.5],[205,1290,1.05],[52,1130,1.0],[70,1300,1.15],[60,905,.8]].forEach(([x,y,s])=>flower(x,y,s,rr(0,72)));
-let dust='';for(let i=0;i<150;i++){const x=rr(0,1080),y=1350*Math.pow(R(),.8);dust+=`<circle cx="${x}" cy="${y}" r="${rr(.6,2.4)}" fill="#f0cf7d" opacity="${rr(.2,.85)}"/>`}
-s.innerHTML=`<defs>
-<radialGradient id="bg" cx=".5" cy=".42" r=".8"><stop stop-color="#3f7053"/><stop offset=".6" stop-color="#2c5640"/><stop offset="1" stop-color="#183527"/></radialGradient>
-<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f651c"/><stop offset=".3" stop-color="#e9c569"/><stop offset=".5" stop-color="#b98a2f"/><stop offset=".72" stop-color="#f7e3a4"/><stop offset="1" stop-color="#96701f"/></linearGradient>
-<linearGradient id="gs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1080" y2="1350"><stop stop-color="#8f651c"/><stop offset=".2" stop-color="#f2d585"/><stop offset=".4" stop-color="#a87a26"/><stop offset=".6" stop-color="#f7e3a4"/><stop offset=".8" stop-color="#a87a26"/><stop offset="1" stop-color="#e9c569"/></linearGradient>
-<linearGradient id="lg"><stop stop-color="#23493a"/><stop offset="1" stop-color="#6f9a78"/></linearGradient>
-<radialGradient id="pk" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="47"><stop stop-color="#cf7f70"/><stop offset=".45" stop-color="#ecb5a8"/><stop offset="1" stop-color="#fae3dc"/></radialGradient>
-<radialGradient id="iv" cx=".5" cy=".4" r=".75"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#f1e8d8"/></radialGradient>
-<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#10241a" flood-opacity=".35"/></filter>
-<filter id="ps" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#0a1c13" flood-opacity=".6"/></filter>
-<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .5 0 0 0 -.18"/></filter></defs>
-<rect width="1080" height="1350" fill="url(#bg)"/><g fill="none" stroke="#d9b45c" stroke-width="1.1" opacity=".2">${lat}</g><rect width="1080" height="1350" filter="url(#gr)" opacity=".16"/>${dust}
-<path d="${arch(0)}" fill="url(#gs)" filter="url(#ps)"/><path d="${arch(7)}" fill="url(#iv)"/><path d="${arch(20)}" fill="none" stroke="url(#gs)" stroke-width="2"/><path d="${arch(27)}" fill="none" stroke="url(#gs)" stroke-width="1"/>
-${['','transform="translate(1080 0) scale(-1 1)"'].map(m=>`<g ${m}><g fill="none" stroke="url(#gs)" stroke-linecap="round">${stems}</g>${leaves}${fl}</g>`).join('')}`;
-t.innerHTML=`<div class="logo">مكان<br>اللوجو</div><div class="v">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div><div class="org">مركز أم الدرداء</div><div class="sub">لتعليم القرآن وتدريس علومه</div>
-<div class="p">${d.lead}</div><div class="role">${d.role}</div><div class="nb"><div class="name">${d.name}</div></div><div class="rule"></div>
-<div class="p">${d.line}</div><div class="ev">حفل تخريج طالبات المركز</div>
-<div class="info"><div><small>التاريخ</small>${d.date}</div><div><small>الساعة</small>${d.time}</div><div><small>المكان</small>${d.place}</div></div>`;
-const n=t.querySelector('.name');let f=112;do{n.style.fontSize=f+'px';f-=2}while(n.offsetWidth>690&&f>36)}
+c.innerHTML=`<img class="logo" src="logo.png"><div class="role">${d.role}</div><div class="nb"><div class="name" ${d.font?`style="font-family:${d.font}"`:''}>${d.name}</div></div>
+<div class="pat">برعاية كريمة من <b>${d.patron}</b></div>
+<div class="body">يتشرّف <b>مركز أم الدرداء الصغرى للنساء</b><br>بدعوتكِ لحضور</div>
+<div class="title"><i></i></div>
+<div class="info"><div>${I.d}${d.day}<span>${d.date}</span></div><div>${I.t}${d.time}<span>${d.time2}</span></div><div>${I.p}${d.place}<span>${d.place2}</span></div></div>
+<div class="rules">${d.rules.join('<i></i>')}</div>`;
+const n=c.querySelector('.name');let f=108;do{n.style.fontSize=f+'px';f-=2}while(n.offsetWidth>800&&f>40)}
 </script></html>
