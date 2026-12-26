@@ -1,0 +1,2 @@
+// lists every (style|word) the page asks for, across all guest roles
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),all=new Set();for(const r of 'gtbh'){const p=await b.newPage();await p.goto('file://'+process.argv[2]+'#r='+r);(await p.evaluate(()=>[...window.__miss])).forEach(x=>all.add(x));await p.close()}await b.close();console.log(JSON.stringify([...all]))})()

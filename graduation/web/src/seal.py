@@ -6,7 +6,7 @@ logo,out,SZ=sys.argv[1],sys.argv[2],int(sys.argv[3])
 im=np.asarray(Image.open(logo).convert('RGBA')).astype(float)
 gold=(im[...,0]-im[...,2]>60)*(im[...,3]/255); ys,xs=np.where(gold>.5)
 crop=Image.fromarray(np.uint8(gold[ys.min():ys.max()+1,xs.min():xs.max()+1]*255))
-N=460; w=int(N*.44); h=int(w*crop.height/crop.width); m=np.zeros((N,N)); y0=(N-h)//2-4;x0=(N-w)//2
+N=460; w=int(N*.50); h=int(w*crop.height/crop.width); m=np.zeros((N,N)); y0=(N-h)//2-4;x0=(N-w)//2
 m[y0:y0+h,x0:x0+w]=np.asarray(crop.resize((w,h),3))/255
 from scipy.ndimage import grey_dilation
 m=G(grey_dilation(m,size=(5,5)),1.7)
@@ -25,6 +25,9 @@ me=bpy.data.meshes.new('s'); me.from_pydata(V.tolist(),[],F.tolist()); me.polygo
 M=bpy.data.materials.new('w'); M.use_nodes=True; p=next(n for n in M.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
 p.inputs['Base Color'].default_value=(.030,.125,.072,1); p.inputs['Roughness'].default_value=.33; p.inputs['Coat Weight'].default_value=.25; p.inputs['Coat Roughness'].default_value=.2
 me.materials.append(M)
+at=me.attributes.new('gold','FLOAT','POINT'); at.data.foreach_set('value',np.clip((m*(r<.6)-.30)/.25,0,1).ravel().astype('f'))
+n=M.node_tree.nodes; l=M.node_tree.links; o_=next(x for x in n if x.type=='OUTPUT_MATERIAL'); g=n.new('ShaderNodeBsdfPrincipled'); g.inputs['Base Color'].default_value=(.83,.53,.13,1); g.inputs['Metallic'].default_value=1; g.inputs['Roughness'].default_value=.27
+k=n.new('ShaderNodeAttribute'); k.attribute_name='gold'; mx=n.new('ShaderNodeMixShader'); l.new(k.outputs['Fac'],mx.inputs[0]); l.new(p.outputs[0],mx.inputs[1]); l.new(g.outputs[0],mx.inputs[2]); l.new(mx.outputs[0],o_.inputs[0])
 def area(loc,e,s,c=(1,1,1)):
     l=bpy.data.lights.new('a','AREA'); l.energy=e; l.size=s; l.color=c; o=bpy.data.objects.new('a',l); o.location=loc
     from mathutils import Vector; o.rotation_euler=(-Vector(loc)).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(o)

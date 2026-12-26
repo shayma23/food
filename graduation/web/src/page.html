@@ -1,27 +1,31 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>دعوة حفل تكريم الخريجات</title>
 <style>
-@font-face{font-family:Alex;src:url(data:font/woff2;base64,{{ALEX}}) format('woff2');font-weight:100 900}
-@font-face{font-family:Mirza;src:url(data:font/woff2;base64,{{MIRZA}}) format('woff2');font-weight:700}
-:root{--g:#1f4a39;--g2:#4d7a63;--rose:#a94f42;--gold:#97691f;--ivory:#fdf9f2;--line:#c9a35a;--foil:linear-gradient(102deg,#8a5f17,#c8983a 14%,#a37322 27%,#ddb65e 41%,#a87826 54%,#93671b 66%,#d2a84c 80%,#94681c)}
+@font-face{font-family:Body;src:url(data:font/woff2;base64,{{F4}}) format('woff2');font-weight:100 900}
+@font-face{font-family:Disp;src:url(data:font/woff2;base64,{{DISP}}) format('woff2');font-weight:400 700}
+@property --m{syntax:'<percentage>';inherits:false;initial-value:0%}
+:root{--g:#17392c;--g2:#3a5c4b;--rose:#8f3b31;--gold:#8a5f1a;--ivory:#fbf6ee;--sage:#bac5ad;--line:#c9a35a;--foil:linear-gradient(102deg,#8a5f17,#c8983a 14%,#a37322 27%,#ddb65e 41%,#a87826 54%,#93671b 66%,#d2a84c 80%,#94681c);
+--pink:url({{PINK}});--white:url({{WHITE}});--blush:url({{BLUSH}});--butter:url({{GOLD}});--back:url({{BACK}});--front:url({{FRONT}});--title:url({{TITLE}})}
 *{box-sizing:border-box;margin:0}
-html{background:#f6e7de}
-body{font-family:Alex,Tahoma,sans-serif;color:var(--g);background:#f9f0e8;max-width:520px;margin:auto;text-align:center;line-height:1.75;font-size:17px;overflow-x:hidden}
+html{background:#aebaa0}
+body{font-family:Body,Tahoma,sans-serif;color:var(--g);background:var(--sage);max-width:520px;margin:auto;text-align:center;line-height:1.75;font-size:17px;overflow-x:hidden}
 body.locked{overflow:hidden;height:100svh}
 .foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
-.title{aspect-ratio:3550/1000;background:var(--foil);-webkit-mask:url({{TITLE}}) center/contain no-repeat;mask:url({{TITLE}}) center/contain no-repeat}
-.name{font-family:Mirza,serif;font-weight:700;color:var(--rose);line-height:1.35;text-wrap:balance}
+.title{aspect-ratio:3550/1000;background:var(--foil);-webkit-mask:var(--title) center/contain no-repeat;mask:var(--title) center/contain no-repeat}
+.name{font-family:Disp,serif;font-weight:700;color:var(--rose);line-height:1.35;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.w{display:inline-block;overflow:visible;fill:currentColor;vertical-align:-.4em;height:1.3em}
+.name .w{height:1.15em}
 /* first screen */
 #open{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate}
-#open:before{content:"";position:absolute;inset:0;z-index:-1;background:#f1d9d0 url({{LACE}}) center/cover;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
-.halo{position:absolute;inset:4% 0 auto;height:44%;z-index:-1;background:radial-gradient(ellipse 62% 50%,#fdf6f0f5 40%,#fdf6f000)}
-.hello{position:absolute;left:24px;right:24px;top:11%;transition:opacity .6s,transform .6s}
-.hello img{width:150px;display:block;margin:0 auto 26px}
-.hello .name{font-size:clamp(38px,11.5vw,56px)}
-.env{position:absolute;left:50%;top:50%;width:min(88%,430px);aspect-ratio:1000/700;translate:-50% 0;perspective:1500px;transition:top 1.1s cubic-bezier(.5,0,.2,1)}
+#open{background:radial-gradient(120% 60% at 50% 22%,#cdd6c2,#bac5ad 70%)}
+.hello{position:absolute;left:24px;right:24px;top:7.5%;transition:opacity .6s,transform .6s}
+.hello img{width:124px;display:block;margin:0 auto 20px}
+.hello .name{font-size:clamp(36px,11.2vw,56px)}
+.env{position:absolute;left:50%;top:37%;z-index:3;width:min(82%,400px);aspect-ratio:1000/700;translate:-50% 0;perspective:1500px;transition:top 1.1s cubic-bezier(.5,0,.2,1)}
 .env>*{position:absolute}
-.env svg{display:block;width:100%;height:100%;overflow:visible}
+.env svg:not(.w){display:block;width:100%;height:100%;overflow:visible}
 .back,.pocket{inset:0}
-.back{filter:drop-shadow(0 22px 26px #7a4a3a55)}
+.back{filter:drop-shadow(0 18px 20px #33402b55)}
 .pocket{z-index:3;pointer-events:none}
 .flap{inset:0 0 auto;height:66%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -29,102 +33,122 @@ body.locked{overflow:hidden;height:100svh}
 .face.in svg{transform:scaleY(-1)}
 #seal{position:absolute;left:50%;top:100%;width:29%;aspect-ratio:1;translate:-50% -62%;border:0;padding:0;background:url({{SEAL}}) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 5px 6px #3b231a77);-webkit-tap-highlight-color:transparent}
 #seal:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:50%}
-.card{z-index:2;left:17%;width:66%;top:2%;aspect-ratio:1;filter:drop-shadow(0 6px 10px #6b45364d)}
-.card .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.card .txt b{font-weight:500;font-size:14px}.card .title{width:66%;margin:7px 0 6px}
-.card .txt span{font-size:14px;font-weight:600;color:var(--gold)}
-.hint{position:absolute;left:0;right:0;bottom:max(6%,24px);font-size:16px;font-weight:500;transition:opacity .5s}
+.card{z-index:2;left:17%;width:66%;top:3%;aspect-ratio:1/1.02;background:var(--ivory);border-radius:50% 50% 10px 10px/46% 46% 10px 10px;box-shadow:0 5px 14px #3a2f1f55}
+.card:before{content:"";position:absolute;inset:7px;border:1.5px solid var(--line);border-radius:inherit}
+.card .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding-top:9%}
+.card .txt b{font-weight:400;font-size:15px}.card .title{width:76%;margin:7px 0 6px}
+.card .txt span{font-size:15px;font-weight:600;color:var(--gold)}
+.hint{position:absolute;left:0;right:0;top:calc(37% + min(82vw,400px)*.7 + 18px);z-index:3;font-size:16px;font-weight:500;transition:opacity .5s}
 .hint.b{opacity:0}.done .hint.b{opacity:1;transition-delay:.5s}.opening .hint.a{opacity:0}
 .hint.b:after{content:"";display:block;width:11px;height:11px;margin:6px auto 0;border:solid var(--g);border-width:0 2px 2px 0;rotate:45deg}
-.opening .hello{opacity:0;transform:translateY(-20px)}.opening .env{top:49%}
+.opening .hello{opacity:0;transform:translateY(-20px)}.opening .env{top:42%}.opening .hint.b{top:calc(42% + min(82vw,400px)*.7 + 14px)}
 #dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+/* living garden */
+.sc{position:absolute;left:0;right:0;bottom:0;height:clamp(170px,27%,240px);pointer-events:none}
+.sc>*{position:absolute;background:center top/100% auto no-repeat}
+.wv{aspect-ratio:1500/960}.wv.k{background-image:var(--back);width:150%;left:-18%;top:-6%;z-index:1}.wv.f{background-image:var(--front);width:135%;left:-6%;top:26%;z-index:3}
+.fw{aspect-ratio:520/1120;transform:translateY(0);transition:transform 1.5s cubic-bezier(.2,1.05,.35,1)}
+.fw i{position:absolute;inset:0;background:var(--c) center/contain no-repeat;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+.fw.up{transform:translateY(115%)}.opening .fw.up,.done .fw.up,.sc.on .fw.up{transform:none}
+@keyframes sway{from{rotate:-1.6deg}to{rotate:1.8deg}}
 /* sections */
-section{padding:62px 26px}
-h2{font-family:Mirza,serif;font-weight:700;font-size:38px;line-height:1.4;margin-bottom:20px}
+section{padding:58px 26px}
+h2{font-family:Disp,serif;font-weight:700;font-size:42px;line-height:1.3;margin-bottom:18px}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
-.inv .name{font-size:clamp(42px,12.5vw,60px);margin:2px 0 22px}.inv .title{width:100%;margin:22px 0 6px}
-.inv .pat{margin-bottom:18px;color:var(--g2)}.inv .pat b{color:var(--gold);font-weight:600}
+.inv{padding:0;background:var(--ivory);position:relative;aspect-ratio:1/1.62}
+.fr{position:absolute;inset:0;background:url({{FRAME}}) center/100% 100% no-repeat;-webkit-mask:linear-gradient(to top,#000 calc(var(--m) - 22%),transparent var(--m));mask:linear-gradient(to top,#000 calc(var(--m) - 22%),transparent var(--m));transition:--m 2.8s ease-out}.fr.on{--m:123%}
+.inv .in2{position:absolute;inset:19% 18% 24%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(15px,4.1vw,19px);line-height:1.7}
+.inv .name{font-size:clamp(28px,8.3vw,44px);line-height:1.15;margin:0 0 12px}.inv .title{width:90%;margin:12px 0 0}
+.inv .pat{margin-bottom:8px;color:var(--g2);font-size:.92em}.inv .pat b{color:var(--gold);font-weight:600}
 .count{display:flex;justify-content:center;direction:rtl}
-.count div{flex:1;max-width:92px}.count div+div{border-right:1px solid #c9a35a88}
-.count b{display:block;font-size:40px;font-weight:300;line-height:1.3;font-variant-numeric:tabular-nums}.count span{font-size:15px;color:var(--g2)}
+.count div{flex:1;max-width:92px}.count div+div{border-right:1px solid #17392c44}
+.count b{direction:ltr;display:block;font-size:40px;font-weight:300;line-height:1.3;font-variant-numeric:tabular-nums}.count span{font-size:15px;color:var(--g2)}
 .demo{display:inline-block;margin-top:20px;font-size:14px;color:var(--rose);border:1px dashed currentColor;border-radius:99px;padding:3px 16px}
-.stem{position:relative;max-width:380px;margin:auto}.stem svg{display:block;width:100%}
-.stem p{position:absolute;width:39%;font-weight:600;font-size:18px;line-height:1.55;opacity:0;transition:opacity .8s .15s}
+.stem{position:relative;max-width:380px;margin:auto}.stem svg:not(.w){display:block;width:100%}
+.stem p{position:absolute;width:33%;font-weight:600;font-size:18px;line-height:1.55;opacity:0;transition:opacity .8s .15s}
 .stem p.on{opacity:1}
+.hd{position:absolute;width:96px;height:88px;margin:-44px -48px;background:var(--c) center top/100% auto no-repeat;transform:scale(0) rotate(-70deg);transition:transform 1s cubic-bezier(.2,1.3,.4,1) .15s}.hd.on{transform:none}
 .lf{transform:scale(0);transform-box:fill-box;transition:transform .9s cubic-bezier(.2,1.3,.4,1)}.lf.on{transform:scale(1)}
 .when{display:grid;gap:0;text-align:right;max-width:360px;margin:auto}
 .when>div{display:grid;grid-template-columns:46px 1fr;gap:18px;align-items:center;padding:17px 0}.when>div+div{border-top:1px solid #c9a35a66}
-.when svg{width:40px;height:40px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.when svg:not(.w){width:40px;height:40px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .when b{display:block;font-weight:600;font-size:18px}.when span{color:var(--g2);font-size:16px}
-.btn{display:block;width:100%;max-width:360px;margin:14px auto 0;min-height:54px;padding:12px 20px;border-radius:14px;font:600 17px Alex,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--g);background:none;color:var(--g)}
+.btn{display:block;width:100%;max-width:360px;margin:14px auto 0;min-height:54px;padding:12px 20px;border-radius:14px;font:600 17px Body,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--g);background:none;color:var(--g)}
 .btn.p{background:var(--g);color:#fdf6ea}.btn:active{transform:scale(.98)}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline:3px solid var(--line);outline-offset:2px}
 form{max-width:360px;margin:auto;text-align:right}
 label.f{display:block;font-weight:500;margin:18px 0 6px}
-form input[type=text],textarea{width:100%;font:400 17px Alex,sans-serif;color:var(--g);background:var(--ivory);border:1px solid #c5a98f;border-radius:12px;padding:12px 14px}
+form input[type=text],textarea{width:100%;font:400 17px Body,sans-serif;color:var(--g);background:var(--ivory);border:1px solid #c5a98f;border-radius:12px;padding:12px 14px}
 textarea{min-height:92px;resize:vertical}
 .opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0}.opt input{position:absolute;opacity:0}
 .opt span{display:flex;min-height:54px;align-items:center;justify-content:center;border:1px solid #c5a98f;border-radius:12px;background:var(--ivory);cursor:pointer;font-weight:500}
 .opt input:checked+span{background:#e9c0b4;border-color:var(--rose);font-weight:600}
-.lace{background:#f1d9d0 url({{LACE}}) center/500px}
-.lace .in{background:var(--ivory);border-radius:200px 200px 22px 22px;padding:84px 24px 40px;box-shadow:0 10px 30px #7a4a3a33}
-footer{padding:50px 26px 70px}footer img{width:210px}footer p{margin-bottom:26px}
+.det .in{background:var(--ivory);border-radius:200px 200px 22px 22px;padding:80px 24px 40px;box-shadow:0 10px 26px #33402b40}
+footer{position:relative;overflow:hidden;padding:30px 26px 0;height:470px}footer img{width:104px}footer p{margin-bottom:18px}footer .sc{height:250px}
+body.long .hello .name{font-size:clamp(28px,8.4vw,42px);line-height:1.3}body.long .inv .name{font-size:clamp(25px,7.2vw,38px)}
+@media(max-height:720px){.hello{transform:translateY(-22px)}.env{top:40%}.hint{top:calc(40% + min(82vw,400px)*.7 + 14px)}.opening .env{top:39%}.opening .hint.b{top:calc(39% + min(82vw,400px)*.7 + 10px)}#open .sc{height:118px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
 </style></head><body class="locked">
-<div id="open"><div class="halo"></div>
-<div class="hello"><img src="{{LOGO}}" alt="مركز أم الدرداء الصغرى للنساء"><p>دعوة خاصة إلى</p><div class="name" data-name></div></div>
+<div id="open"><div class="sc"><div class="wv k"></div>
+<div class="fw up" style="--c:var(--butter);left:57%;width:21%;top:10%;z-index:2;transition-delay:.9s"><i style="animation-delay:-2s"></i></div>
+<div class="fw" style="--c:var(--blush);left:-3%;width:25%;top:-22%;z-index:2"><i style="animation-delay:-4s"></i></div>
+<div class="fw up" style="--c:var(--white);left:36%;width:19%;top:20%;z-index:2;transition-delay:1.5s"><i style="animation-delay:-1s"></i></div><div class="wv f"></div>
+<div class="fw" style="--c:var(--pink);left:78%;width:25%;top:-22%;z-index:2"><i style="animation-delay:-3s"></i></div>
+<div class="fw up" style="--c:var(--pink);left:14%;width:23%;top:20%;z-index:4;transition-delay:1.2s"><i style="animation-delay:-5s"></i></div>
+<div class="fw up" style="--c:var(--white);left:66%;width:21%;top:36%;z-index:4;transition-delay:1.8s"><i style="animation-delay:-2.5s"></i></div></div>
+<div class="hello"><img src="{{LOGO}}" alt="مركز أم الدرداء الصغرى للنساء"><p data-t="s">دعوة خاصة إلى</p><div class="name" data-name data-t="d"></div></div>
 <div class="env">
  <div class="back"><svg viewBox="0 0 1000 700"><defs>
   <linearGradient id="iv" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f1e6d8"/></linearGradient>
   <linearGradient id="iv2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#f4eadd"/></linearGradient>
   <linearGradient id="fo" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#a87826"/><stop offset=".3" stop-color="#eccf86"/><stop offset=".55" stop-color="#a87826"/><stop offset=".8" stop-color="#f3dc9c"/><stop offset="1" stop-color="#a87826"/></linearGradient>
-  <pattern id="la" width="76" height="76" patternUnits="userSpaceOnUse"><rect width="76" height="76" fill="#24523f"/><g fill="none" stroke="#d9b45c" stroke-width="1.6" opacity=".75"><rect x="20" y="20" width="36" height="36"/><rect x="20" y="20" width="36" height="36" transform="rotate(45 38 38)"/><path d="M38 0V12M38 64V76M0 38H12M64 38H76"/></g></pattern>
+  <pattern id="la" width="76" height="76" patternUnits="userSpaceOnUse"><rect width="76" height="76" fill="#dd9d8f"/><g fill="none" stroke="#fbe8d9" stroke-width="1.8" opacity=".7"><rect x="20" y="20" width="36" height="36"/><rect x="20" y="20" width="36" height="36" transform="rotate(45 38 38)"/><path d="M38 0V12M38 64V76M0 38H12M64 38H76"/></g></pattern>
   <filter id="pa" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .22 .28 0 0 0 -.09"/><feComposite in2="SourceGraphic" operator="in" result="n"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="n"/></feMerge></filter></defs>
-  <rect width="1000" height="700" rx="16" fill="url(#la)"/><rect width="1000" height="260" rx="16" fill="#0d2219" opacity=".25"/></svg></div>
- <div class="card" id="card"><svg viewBox="-250 -250 500 500" id="doily"></svg><div class="txt"><b>احفظي الموعد</b><div class="title" role="img" aria-label="حفل تكريم الخريجات"></div><span data-date></span></div></div>
+  <rect width="1000" height="700" rx="16" fill="url(#la)"/><rect width="1000" height="260" rx="16" fill="#6b2f25" opacity=".22"/></svg></div>
+ <div class="card" id="card"><div class="txt"><b data-t="s">احفظي الموعد</b><div class="title" role="img" aria-label="حفل تكريم الخريجات"></div><span data-date data-t="b"></span></div></div>
  <div class="pocket"><svg viewBox="0 0 1000 700"><g filter="url(#pa)"><path d="M0 14V684Q0 700 16 700L520 372Z" fill="url(#iv)"/><path d="M1000 14V684Q1000 700 984 700L480 372Z" fill="url(#iv)"/></g><path d="M8 694L455 372Q500 340 545 372L992 694Q984 700 976 700H24Q16 700 8 694Z" fill="url(#iv2)" filter="drop-shadow(0 -5px 7px #6b453640)"/><path d="M12 690L455 372Q500 340 545 372L988 690" fill="none" stroke="url(#fo)" stroke-width="3"/></svg></div>
  <div class="flap" id="flap"><div class="face"><svg viewBox="0 0 1000 462"><path d="M16 0H984Q1000 0 1000 16L545 440Q500 480 455 440L0 16Q0 0 16 0Z" fill="url(#iv)" filter="drop-shadow(0 8px 9px #6b453659)"/><path d="M12 16L455 436Q500 476 545 436L988 16" fill="none" stroke="url(#fo)" stroke-width="4"/></svg><button id="seal" aria-label="افتحي الدعوة"></button></div>
   <div class="face in"><svg viewBox="0 0 1000 462"><path d="M16 0H984Q1000 0 1000 16L545 440Q500 480 455 440L0 16Q0 0 16 0Z" fill="#fbf4ea"/><path d="M48 0H952L535 408Q500 440 465 408Z" fill="url(#la)" stroke="url(#fo)" stroke-width="4"/></svg></div></div>
 </div>
-<p class="hint a">اضغطي على الختم لفتح الدعوة</p><p class="hint b">مرّري لأسفل للتفاصيل</p><canvas id="dust"></canvas></div>
+<p class="hint a" data-t="m">اضغطي على الختم لفتح الدعوة</p><p class="hint b" data-t="m">مرّري لأسفل للتفاصيل</p><canvas id="dust"></canvas></div>
 <main hidden>
-<section class="inv"><p class="rv" data-role></p><div class="name rv" data-name></div><p class="pat rv">برعاية كريمة من <b data-patron></b></p><p class="rv">يتشرّف مركز أم الدرداء الصغرى للنساء<br>بدعوتكِ لحضور</p><div class="title rv" role="img" aria-label="حفل تكريم الخريجات"></div></section>
-<section style="padding-top:20px"><h2 class="rv">بقي على لقائنا</h2><div class="count rv" id="count"></div><div class="demo rv" id="demo">موعد تجريبي للعرض فقط</div></section>
-<section><h2 class="rv">نحتفي بخريجات</h2><div class="stem" id="stem"></div></section>
-<section class="lace"><div class="in rv"><h2>التفاصيل</h2><div class="when">
-<div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10H21M8 3V7M16 3V7M8 14H8.01M12 14H12.01M16 14H16.01"/></svg><p><b data-day></b><span data-date></span></p></div>
-<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L15.2 14"/></svg><p><b>الساعة</b><span data-time></span></p></div>
-<div><svg viewBox="0 0 24 24"><path d="M12 21.5C8 17 5 13.6 5 9.8a7 7 0 0 1 14 0C19 13.6 16 17 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg><p><b>المكان</b><span data-place></span></p></div></div>
-<a class="btn p" id="map" target="_blank" rel="noopener">افتحي الموقع على الخريطة</a><a class="btn" id="cal" download="حفل تكريم الخريجات.ics">أضيفي الموعد إلى التقويم</a></div></section>
-<section><h2 class="rv">تأكيد الحضور</h2><form id="rsvp" class="rv"><label class="f" for="nm">الاسم</label><input type="text" id="nm" required autocomplete="name">
-<label class="f" id="q">هل ستشاركيننا الفرحة؟</label><fieldset class="opt" aria-labelledby="q"><label><input type="radio" name="a" value="نعم، سأحضر بإذن الله" checked><span>سأحضر بإذن الله</span></label><label><input type="radio" name="a" value="أعتذر عن الحضور"><span>أعتذر عن الحضور</span></label></fieldset>
-<label class="f" for="ms">رسالة للخريجات (اختياري)</label><textarea id="ms"></textarea><button class="btn p">إرسال عبر واتساب</button></form></section>
-<footer><p><b style="font-weight:600">الدعوة شخصية</b><br>نعتذر عن اصطحاب الأطفال، والتصوير ممنوع</p><img src="{{LOGO}}" alt="مركز أم الدرداء الصغرى للنساء"></footer>
+<section class="inv"><div class="fr rvf"></div><div class="in2"><p class="rv" data-role data-t="m"></p><div class="name rv" data-name data-t="d"></div><p class="pat rv"><span data-t="s">برعاية كريمة من</span> <b data-patron data-t="b"></b></p><p class="rv"><span data-t="s">يتشرّف مركز أم الدرداء الصغرى للنساء</span><br><span data-t="s">بدعوتكِ لحضور</span></p><div class="title rv" role="img" aria-label="حفل تكريم الخريجات"></div></div></section>
+<section><h2 class="rv" data-t="d">بقي على لقائنا</h2><div class="count rv" id="count"></div><div class="demo rv" id="demo" data-t="s">موعد تجريبي للعرض فقط</div></section>
+<section><h2 class="rv" data-t="d">نحتفي بخريجات</h2><div class="stem" id="stem"></div></section>
+<section class="det" style="padding-top:10px"><div class="in rv"><h2 data-t="d">التفاصيل</h2><div class="when">
+<div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10H21M8 3V7M16 3V7M8 14H8.01M12 14H12.01M16 14H16.01"/></svg><p><b data-day data-t="b"></b><span data-date data-t="s"></span></p></div>
+<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L15.2 14"/></svg><p><b data-t="b">الساعة</b><span data-time data-t="s"></span></p></div>
+<div><svg viewBox="0 0 24 24"><path d="M12 21.5C8 17 5 13.6 5 9.8a7 7 0 0 1 14 0C19 13.6 16 17 12 21.5Z"/><circle cx="12" cy="9.8" r="2.6"/></svg><p><b data-t="b">المكان</b><span data-place data-t="s"></span></p></div></div>
+<a class="btn p" id="map" data-t="b" target="_blank" rel="noopener">افتحي الموقع على الخريطة</a><a class="btn" id="cal" data-t="b" download="حفل تكريم الخريجات.ics">أضيفي الموعد إلى التقويم</a></div></section>
+<section><h2 class="rv" data-t="d">تأكيد الحضور</h2><form id="rsvp" class="rv"><label class="f" data-t="m" for="nm">الاسم</label><input type="text" id="nm" required autocomplete="name">
+<label class="f" data-t="m" id="q">هل ستشاركيننا الفرحة؟</label><fieldset class="opt" aria-labelledby="q"><label><input type="radio" name="a" value="نعم، سأحضر بإذن الله" checked><span data-t="m">سأحضر بإذن الله</span></label><label><input type="radio" name="a" value="أعتذر عن الحضور"><span data-t="m">أعتذر عن الحضور</span></label></fieldset>
+<label class="f" data-t="m" for="ms">رسالة للخريجات (اختياري)</label><textarea id="ms"></textarea><button class="btn p" data-t="b">إرسال عبر واتساب</button></form></section>
+<footer><p><b data-t="b">الدعوة شخصية</b><br><span data-t="s">نعتذر عن اصطحاب الأطفال، والتصوير ممنوع</span></p><img src="{{LOGO}}" alt="مركز أم الدرداء الصغرى للنساء"><div class="sc rvf"><div class="wv k"></div><div class="fw up" style="--c:var(--pink);left:5%;width:24%;top:-20%;z-index:2"><i></i></div><div class="fw up" style="--c:var(--butter);left:44%;width:21%;top:-2%;z-index:2;transition-delay:.3s"><i style="animation-delay:-3s"></i></div><div class="wv f"></div><div class="fw up" style="--c:var(--white);left:25%;width:23%;top:24%;z-index:4;transition-delay:.5s"><i style="animation-delay:-2s"></i></div><div class="fw up" style="--c:var(--blush);left:73%;width:26%;top:-14%;z-index:2;transition-delay:.2s"><i style="animation-delay:-4s"></i></div></div></footer>
 </main>
 <script>
 // ====== بيانات الحفل ======
-const EVENT={demo:true,start:'2027-03-27T10:30:00+03:00',end:'2027-03-27T12:00:00+03:00',day:'السبت',date:'27 مارس 2027',time:'10:30 صباحًا',place:'يُحدَّد لاحقًا',map:'',patron:'اسم راعية الحفل',whatsapp:'',
- programs:['حفظ القرآن كاملًا','التلاوة الصحيحة','التلاوة وعلم التجويد','اقرأ وارتقِ']};
+const EVENT={{EVENT}};
 const ROLES={g:'خرّيجتنا الفاضلة',t:'معلمتنا الفاضلة',b:'عضو مجلس الإدارة الفاضلة',h:'ضيفة الشرف الفاضلة'};
 // personal link: page.html#n=الاسم&r=g|t|b|h  (the part after # never reaches a server)
 const q=new URLSearchParams(location.hash.slice(1)),guest=q.get('n')||'فاطمة أحمد محمد',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fill=(k,v)=>$$(`[data-${k}]`).forEach(e=>e.textContent=v);
 fill('name',guest);fill('role',ROLES[q.get('r')]||ROLES.g);for(const k of['day','date','time','place','patron'])fill(k,EVENT[k]);
+// lettering is drawn from pre-shaped outlines, word by word; anything missing falls back to the page font
+const TX={{WORDS}},miss=window.__miss=new Set(),wd=(c,w)=>{const g=TX[c+'|'+w];if(!g){miss.add(c+'|'+w);return w}return `<svg class="w" aria-hidden="true" viewBox="0 -900 ${g[0]} 1300" style="width:${g[0]/1000}em"><path d="${g[1]}"/></svg>`};
+const ty=e=>{const t=e.textContent.trim();if(!t)return;const h=t.split(/\s+/).map(w=>wd(e.dataset.t,w)).join(' ');e.innerHTML=h.includes('<svg')?`<span class="vh">${t}</span><bdi dir="rtl">${h}</bdi>`:t};
 $('#nm').value=q.get('n')||'';if(!EVENT.demo)$('#demo').remove();
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// lace medallion
-{const pet=(a,b,w)=>`M0 ${-a}C${w} ${-(a+(b-a)*.35)} ${w} ${-(a+(b-a)*.75)} 0 ${-b}C${-w} ${-(a+(b-a)*.75)} ${-w} ${-(a+(b-a)*.35)} 0 ${-a}Z`,ring=(n,f)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${360/n*i})">${f}</g>`).join('');
-$('#doily').innerHTML=`${ring(28,'<circle cy="-222" r="26" fill="#fffaf3"/>')}<circle r="222" fill="#fffaf3"/>${ring(28,`<circle cy="-228" r="9" fill="#e9cdbf"/><path d="${pet(190,214,6)}" fill="#e9cdbf"/>`)}${ring(56,'<circle cy="-182" r="2.6" fill="#e0bcab"/>')}<circle r="174" fill="#fffdf8" stroke="url(#fo)" stroke-width="3"/><circle r="166" fill="none" stroke="url(#fo)" stroke-width="1"/>`}
 // golden stem that grows with the scroll
 {const L=[[196,96,1],[164,246,-1],[196,396,1],[164,546,-1]],leaf='M0 0C18 -26 62 -34 96 -8C66 22 22 24 0 0Z';let s='';
 const D='M180 4C216 60 206 110 180 170S144 270 180 320S216 420 180 470S146 570 180 636',pp=document.createElementNS('http://www.w3.org/2000/svg','path');pp.setAttribute('d',D);const PL=pp.getTotalLength(),at=y=>{let a=0,b=PL;for(let k=0;k<24;k++){const m=(a+b)/2;pp.getPointAtLength(m).y<y?a=m:b=m}return pp.getPointAtLength(a).x};
-L.forEach(([x,y,d],i)=>{s+=[[0,-24,1],[26,20,.72]].map(([dy,r,k],j)=>`<g transform="translate(${at(y+dy)} ${y+dy}) scale(${-d*k} ${k}) rotate(${r})"><g class="lf" data-i="${i}" style="transform-origin:0% 50%;transition-delay:${j*.14}s"><path d="${leaf}" fill="${j?'url(#fo)':'#2f6249'}"/><path d="M4 0Q50 -14 90 -8" fill="none" stroke="#f3e3b8" stroke-opacity=".7" stroke-width="1.3"/></g></g>`).join('')});
-$('#stem').innerHTML=`<svg viewBox="0 0 360 640"><path id="sp" d="${D}" pathLength="1" fill="none" stroke="url(#fo)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>${s}</svg>`+L.map(([x,y,d],i)=>`<p style="top:${(y-14)/6.4}%;${d>0?'right:0;text-align:right':'left:0;text-align:left'}" data-i="${i}">${EVENT.programs[i]}</p>`).join('')}
+L.forEach(([x,y,d],i)=>{s+=[[4,-26,1.05],[34,24,.7]].map(([dy,r,k],j)=>`<g transform="translate(${at(y+dy)} ${y+dy}) scale(${-d*k} ${k}) rotate(${r})"><g class="lf" data-i="${i}" style="transform-origin:0% 50%;transition-delay:${j*.14}s"><path d="${leaf}" fill="${j?'#54805f':'#2f6249'}"/><path d="M4 0Q50 -14 90 -8" fill="none" stroke="#f3e3b8" stroke-opacity=".7" stroke-width="1.3"/></g></g>`).join('')});
+$('#stem').innerHTML=`<svg viewBox="0 0 360 640"><path id="sp" d="${D}" pathLength="1" fill="none" stroke="url(#fo)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>${s}</svg>`+L.map(([x,y,d],i)=>`<div class="hd" data-i="${i}" style="left:${at(y-6)/3.6}%;top:${(y-6)/6.4}%;--c:var(--${['pink','white','butter','blush'][i]})"></div>`).join('')+L.map(([x,y,d],i)=>`<p style="top:${(y-14)/6.4}%;${d>0?'right:0;text-align:right':'left:0;text-align:left'}" data-i="${i}" data-t="b">${EVENT.programs[i]}</p>`).join('')}
 const grow=()=>{const b=$('#stem').getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.78-b.top)/b.height));$('#sp').style.strokeDashoffset=1-p;$$('#stem [data-i]').forEach(e=>e.classList.toggle('on',p>.13+e.dataset.i*.235))};
+document.body.classList.toggle('long',$('[data-name]').textContent.trim().length>18);$$('[data-t]').forEach(ty);
 addEventListener('scroll',grow,{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('on'),io.unobserve(e.target))),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('on'),io.unobserve(e.target))),{threshold:.15});$$('.rv,.rvf').forEach(e=>io.observe(e));
 // countdown
-const tick=()=>{let s=Math.max(0,(new Date(EVENT.start)-Date.now())/1e3|0);$('#count').innerHTML=[[s/86400|0,'يوم'],[(s%86400)/3600|0,'ساعة'],[(s%3600)/60|0,'دقيقة'],[s%60,'ثانية']].map(([n,t])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${t}</span></div>`).join('')};tick();setInterval(tick,1e3);
+const tick=()=>{let s=Math.max(0,(new Date(EVENT.start)-Date.now())/1e3|0);$('#count').innerHTML=[[s/86400|0,'يوم'],[(s%86400)/3600|0,'ساعة'],[(s%3600)/60|0,'دقيقة'],[s%60,'ثانية']].map(([n,t])=>`<div><b>${[...String(n).padStart(2,'0')].map(c=>wd('l',c)).join('')}</b><span>${wd('s',t)}</span></div>`).join('')};tick();setInterval(tick,1e3);
 // map, calendar, rsvp
 if(EVENT.map)$('#map').href=EVENT.map;else $('#map').hidden=true,$('#map').style.display='none';
 const z=d=>new Date(d).toISOString().replace(/[-:]|\.\d+/g,'');
