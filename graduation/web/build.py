@@ -10,11 +10,11 @@ def font(p):
 def img(p,w,fmt,**k):
     i=p if isinstance(p,Image.Image) else Image.open(p); i=i.resize((w,round(i.height*w/i.width)),3); b=io.BytesIO(); i.save(b,fmt,**k); return f'data:image/{fmt.lower()};base64,'+b64(b.getvalue())
 seal=Image.open(sys.argv[1]); a=seal.getchannel('A').filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.6)); seal.putalpha(a)
-A=sys.argv[2]+'/'  # folder with the PNGs from bouquet.py and pearl.py
+A=sys.argv[2]+'/'  # folder with the PNGs from flowers.py and background.py
 t=open(H+'/src/page.html').read().replace('{{LIVING}}',open(H+'/src/living.js').read())
 V=dict(F4=font('IBMPlexSansArabic-Regular.ttf'),DISP=font('MarkaziText.ttf'),SEAL=img(seal,420,'WEBP',quality=90),
- LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),PAPER=img(A+'paper.png',512,'WEBP',quality=88),FRAME=img(A+'frame.png',1080,'WEBP',quality=86),GLINT=img(A+'glint.png',760,'WEBP',quality=50),CARD=img(A+'card.png',720,'WEBP',quality=86),
- **{'D'+k.upper():img(A+'door_'+k+'.png',540,'WEBP',quality=84) for k in('ivory','green','sage','gold','blush')})
+ LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),PAPER=img(A+'pearl.png',1000,'WEBP',quality=80),WREATHBG=img(A+'card.png',1024,'WEBP',quality=84),
+ **{k.upper():img(A+k+'.png',Image.open(A+k+'.png').width,'WEBP',quality=88) for k in('start','end','side_r','side_l','climb','garland','b1','b2','b3')})
 import json,subprocess,glob,tempfile,uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
