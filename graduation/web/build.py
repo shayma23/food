@@ -13,8 +13,7 @@ seal=Image.open(sys.argv[1]); a=seal.getchannel('A').filter(ImageFilter.MinFilte
 A=sys.argv[2]+'/'  # folder with the PNGs from bouquet.py and pearl.py
 t=open(H+'/src/page.html').read().replace('{{LIVING}}',open(H+'/src/living.js').read())
 V=dict(F4=font('IBMPlexSansArabic-Regular.ttf'),DISP=font('MarkaziText.ttf'),SEAL=img(seal,420,'WEBP',quality=90),
- LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),PAPER=img(A+'paper.png',512,'WEBP',quality=88),GARDEN=img(A+'garden.png',1400,'WEBP',quality=84),FRAME=img(A+'frame.png',1170,'WEBP',quality=84),
- FP=img(A+'fp.png',72,'WEBP',quality=80),FW=img(A+'fw.png',72,'WEBP',quality=80),FG=img(A+'fg.png',72,'WEBP',quality=80),
+ LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),PAPER=img(A+'paper.png',512,'WEBP',quality=88),GARDEN=img(A+'garden.png',1400,'WEBP',quality=84),CROWN=img(A+'crown.png',1170,'WEBP',quality=84),FW=img(A+'fw.png',72,'WEBP',quality=80),FG=img(A+'fg.png',72,'WEBP',quality=80),
  **{k.upper():img(A+k+'.png',420,'WEBP',quality=84) for k in('rosyb','cream','gold','white')})
 import json,subprocess,glob,tempfile,uharfbuzz as hb
 from fontTools.ttLib import TTFont

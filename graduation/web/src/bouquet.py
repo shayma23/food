@@ -1,13 +1,15 @@
-# python bouquet.py cutouts-folder garden|frame|<bloom> out.png width
+# python bouquet.py cutouts-folder garden|crown|<bloom> out.png width
 # Arranges cut-outs of real flowers (Smithsonian Gardens photographs, CC0) into this invitation's own compositions.
 import sys,math,numpy as np,cv2
 D,kind,out,W=sys.argv[1]+'/',sys.argv[2],sys.argv[3],int(sys.argv[4]); rng=np.random.default_rng(21); R=lambda a,b:rng.uniform(a,b)
-TONE=dict(rosya=((208,154,148),.80,.62),rosyb=((208,154,148),.80,.62),old=((216,172,166),.88,.50),pink=((205,140,132),.8,.6),cream=((241,222,202),.72,.60),gold=((231,206,150),.80,.60),peach=((238,208,172),.7,.6),tea=((238,214,178),.74,.60),mini=((245,231,214),.7,.65),clus=((244,228,214),.7,.62),white=((248,240,226),1.0,.55),bud=((214,166,158),.8,.6))
+TONE=dict(rosya=((206,152,146),.95,.55),rosyb=((208,156,150),.95,.55),old=((214,170,164),1.,.42),pink=((200,140,134),.95,.5),deep=((166,104,102),1.,.42),cream=((243,226,206),.85,.48),gold=((222,194,136),.95,.45),peach=((238,212,184),.9,.45),tea=((236,212,174),.9,.45),mini=((244,230,212),.8,.55),clus=((244,228,212),.85,.5),white=((248,240,226),1.,.45),bud=((212,164,158),.95,.5),
+ s1=((242,234,216),.9,.4),s2=((190,198,160),.9,.45),s3=((146,164,118),1.,.5),s4=((212,160,156),1.,.28),s5=((238,224,202),.9,.5),s6=((158,106,98),.95,.55),s7=((188,122,120),1.,.32),s8=((246,240,226),.9,.5))
+BASE=dict(s1=(.53,1,.53,0),s2=(.15,1,.8,0),s3=(0,1,.75,0),s4=(.61,1,.5,0),s5=(.72,1,.45,0),s6=(.33,1,.5,0),s7=(.97,1,.35,0),s8=(0,1,.8,.1))
 def load(n):
     im=cv2.imread(D+n+'.webp',-1).astype(np.float32); a=im[...,3]/255; c=im[...,2::-1]/255
     lab=cv2.cvtColor(c,cv2.COLOR_RGB2LAB); w=a>.6; m=lab[w].mean(0)
-    if n[0]=='l' and n[1:].isdigit(): t,k,s=((150,164,132),.88,.50) if kind=='frame' else((128,146,114),.85,.52); lift=(24,.72)
-    else: (t,k,s),lift=TONE[n],(17,.83)
+    if n[0]=='l' and n[1:].isdigit(): t,k,s=(108,128,98),.95,.50; lift=(8,.88)
+    else: (t,k,s),lift=TONE[n],(7,.93)
     T=cv2.cvtColor(np.float32([[np.array(t)/255]]),cv2.COLOR_RGB2LAB)[0,0]; ab=(lab[...,1:]-m[1:])*s+m[1:]*(1-k)+T[1:]*k; L=lift[0]+lab[...,0]*lift[1]; L=L+(T[0]-L[w].mean())*.45*k*1.6
     c=np.clip(cv2.cvtColor(np.dstack([np.clip(L,0,100),ab]).astype(np.float32),cv2.COLOR_LAB2RGB),0,1)
     e=cv2.erode(a,np.ones((5,5))); f=cv2.GaussianBlur(c*e[...,None],(0,0),5)/(cv2.GaussianBlur(e,(0,0),5)[...,None]+1e-3); r=np.clip((1-e)*(a>0),0,1)[...,None]*.85; c=c*(1-r)+f*r   # no dark halo from the old background
@@ -35,9 +37,13 @@ class Cv:
     def leaf(s,x,y,L,ang,n=None,dark=1.,flip=None,**k):
         n=n or('l1','l2','l4','l3')[int(R(0,3.6))]; z=L/600; f=(1 if R(0,1)<.5 else -1) if flip is None else flip; c,t=math.cos(ang),math.sin(ang); M=np.float32([[z*c,-z*t*f,0],[z*t,z*c*f,0]]); M[:,2]=np.array([x,y])-M[:,:2]@np.array([20,220]); s.lay(n,M,L,dark,**k)
     def stem(s,P,w0,w1,col=(138,146,108)):
-        S=4; m=np.zeros((s.h,s.w),np.float32); P=np.asarray(P); 
-        for i in range(len(P)-1): cv2.line(m,tuple(int(v*16) for v in P[i]),tuple(int(v*16) for v in P[i+1]),1.,max(1,round(w0+(w1-w0)*i/len(P))),cv2.LINE_AA,4)
-        m=np.clip(cv2.GaussianBlur(m,(0,0),.7)*1.15,0,1); sh=cv2.GaussianBlur(np.roll(m,(3,2),(0,1)),(0,0),2.2)*.22; s.over(np.float32([.35,.30,.20])*np.ones_like(s.c),sh); lit=np.clip((np.roll(m,1,0)-np.roll(m,-1,0)),-1,1)[...,None]*-.10; s.over(np.clip(np.float32(col)/255+lit,0,1)*np.ones_like(s.c),m)
+        P=np.asarray(P,float); k=4; x0,y0=np.maximum(0,P.min(0)-12).astype(int); x1,y1=np.minimum([s.w,s.h],P.max(0)+12).astype(int); m=np.zeros((s.h,s.w),np.float32)
+        if x1<=x0 or y1<=y0: return
+        b=np.zeros(((y1-y0)*k,(x1-x0)*k),np.uint8)
+        for i,p in enumerate(P[:-1]):
+            for t in np.linspace(0,1,8): q=(p+(P[i+1]-p)*t-[x0,y0])*k; cv2.circle(b,(round(q[0]),round(q[1])),max(1,round((w0+(w1-w0)*i/len(P))*k/2)),255,-1)
+        m[y0:y1,x0:x1]=cv2.resize(b,(x1-x0,y1-y0),interpolation=cv2.INTER_AREA)/255.; sh=cv2.GaussianBlur(np.roll(m,(3,2),(0,1)),(0,0),2.2)*.20; s.over(np.float32([.35,.30,.20])*np.ones_like(s.c),sh)
+        s.over(np.float32(col)/255*np.ones_like(s.c),m)
     def save(s,p): cv2.imwrite(p,cv2.cvtColor((np.dstack([np.clip(s.c,0,1),np.clip(s.a,0,1)])*255+.5).astype(np.uint8),cv2.COLOR_RGBA2BGRA))
 def crv(pts,n=30):
     P=[np.array(p,float) for p in pts]; P=[2*P[0]-P[1]]+P+[2*P[-1]-P[-2]]; o=[]
@@ -56,32 +62,40 @@ def spray(cv,x,y,L,ang,bend,sz,n=7,tip=None,U=1,w=3.2):
     e=P[-1]; a=math.atan2(e[1]-P[-3][1],e[0]-P[-3][0])
     if tip: cv.bloom(tip,e[0],e[1],sz*.36,R(-40,40),shadow=.2)
     else: cv.leaf(e[0],e[1],sz*.5,a,'l1',shadow=.2)
+def reach(cv,n,x,y,L,lean,U,dark=1.,flip=1):
+    """a real flowering stem standing at x,y, L tall, leaning by an angle"""
+    c,a=spr(n); h,w=a.shape; bx,by,tx,ty=BASE[n]; B=np.array([bx*w,by*h]); T=np.array([tx*w,ty*h]); d=T-B; z=L/np.hypot(*d); a0=math.atan2(d[1],d[0]*flip); r=(-math.pi/2+lean)-a0; c_,s_=math.cos(r),math.sin(r); M=np.float32([[z*c_*flip,-z*s_,0],[z*s_*flip,z*c_,0]]); M[:,2]=np.array([x,y])-M[:,:2]@B; cv.lay(n,M,L*.5,dark,shadow=.16)
+def stalk(cv,n,x,y,L,lean,r,U,dark=1.):
+    """a single small bloom on a hair-thin stem"""
+    P=[(x+math.sin(lean*(t*.4+.6*t*t))*L*t,y-L*t*math.cos(lean*t*.7)) for t in np.linspace(0,1,14)]; P=crv(P,6); cv.stem(P,2.6*U,1.8*U,(124,140,100)); m=P[len(P)//2]; cv.leaf(m[0],m[1],24*U,-math.pi/2+lean+R(.6,1.),shadow=.12); cv.bloom(n,P[-1][0],P[-1][1],r,R(-50,50),dark=dark,shadow=.16)
+def bank(cv,U,h,depth,tall):
+    """a flower bed: dark foliage, then roses packed from back to front, thin stems reaching out of it"""
+    top=lambda x:h-depth*U*(.72+.20*(abs(x-500)/500)**1.6+.10*math.sin(x*.013+1)+.06*math.sin(x*.031))
+    for x,n,L,l,f in tall: reach(cv,n,x*U,h-depth*.45*U,L*U,l,U,R(.9,1.02),f)
+    for x,n,L,l,r in STK: stalk(cv,n,x*U,h-depth*.5*U,L*tk*U,l,r*U,U)
+    Y,X=np.mgrid[0:cv.h,0:cv.w]; f=np.clip((Y-np.vectorize(top)(np.arange(cv.w)/U)[None]-34*U)/(16*U),0,1).astype(np.float32); cv.over(np.float32([.20,.25,.18])*np.ones_like(cv.c),f)
+    for i in range(330):
+        x=R(-10,1010); q=R(0,1); y=top(x)+16*U+q*(h-top(x)); cv.leaf(x*U,y,R(40,66)*U,R(-2.9,-.25),dark=R(.40,.66),shadow=.35)
+    for i in range(70): x=R(0,1000); cv.leaf(x*U,top(x)+R(6,44)*U,R(24,46)*U,-math.pi/2+R(-1.1,1.1),dark=R(.75,1.05),shadow=.22)
+    mix=['rosyb','cream','deep','mini','rosya','tea','clus','cream','mini','old','cream','clus','deep','bud','gold','mini','tea']; pts=[]; last=[]
+    for layer,(cnt,r0,r1,dk) in enumerate(((64,24,36,.68),(50,32,48,.86),(30,46,68,1.))):
+        got=0
+        for _ in range(4000):
+            if got>=cnt: break
+            x=R(-10,1010); r=R(r0,r1); t=top(x)/U; y=R(t+r*(.1 if layer<2 else .5)+(14*layer),h/U+r*.25)
+            if any((x-a)**2+(y-b)**2<((r+c)*(.70 if q==layer else .42))**2 for a,b,c,q in pts): continue
+            o=[m for m in mix if m not in last[-3:]]; n=o[int(R(0,len(o)-.01))]; last.append(n); pts.append((x,y,r,layer)); got+=1; cv.bloom(n,x*U,y*U,r*(1.25 if n=='clus' else .8 if n in('bud','mini') else 1)*U,R(-60,60) if n not in('bud','mini','clus') else R(-25,25),dark=dk*R(.94,1.05),shadow=.55)
+        for i in range(16 if layer<2 else 9): x=R(0,1000); y=R(top(x)/U+20,h/U); cv.leaf(x*U,y*U,R(28,46)*U,R(-2.8,-.3),dark=R(.62,.95),shadow=.4)
 if kind=='garden':
-    h=int(W*.74); cv=Cv(W,h); U=W/1000; q=math.pi
-    for x,y,L,a,b,s,n,t in[(20,470,330,-1.35,.35,74,8,None),(975,520,330,-1.80,-.38,74,8,None),(60,560,300,-.95,.45,72,7,'mini'),(935,590,290,-2.25,-.45,72,7,None),(250,650,240,-1.05,.45,64,6,None),(760,660,240,-2.05,-.45,64,6,'mini'),(420,640,215,-1.95,-.4,58,6,None),(600,640,215,-1.15,.4,58,6,None),(10,300,190,-1.2,.5,56,5,None),(992,350,190,-1.9,-.5,56,5,None)]: spray(cv,x*U,y*U,L*U,a,b,s*.86*U,n+1,t,U)
-    for i in range(46):                                                # deep foliage that closes the gaps behind the roses
-        x=R(0,1000); e=abs(x-500)/500; y=R(610,740)-150*max(0,e-.62)/.38*R(.3,1.6); cv.leaf(x*U,y*U,R(78,112)*U,R(-2.9,-.2),dark=R(.66,.84),shadow=.3)
-    for x,y,L,a in[(60,330,120,-.2),(40,450,130,.1),(955,390,120,3.4),(960,500,130,3.0),(150,560,135,-.8),(180,640,130,-.25),(340,610,130,-1.1),(385,640,125,-2.2),(610,590,130,-.7),(625,650,130,-.1),(850,570,135,-2.3),(820,650,130,-2.9),(270,560,120,-1.7),(735,580,120,-1.4),(110,720,140,.2),(300,730,120,-.4),(690,730,120,-2.7),(890,720,130,3.0)]: cv.leaf(x*U,y*U,L*.80*U,a,('l1','l2','l3')[int(R(0,2.7))],dark=R(.88,1.04))
-    for n,x,y,r,o in[('mini',22,212,44,-10),('cream',-2,330,74,30),('rosya',34,462,84,0),('mini',980,268,42,30),('rosyb',1004,382,76,20),('cream',968,506,84,-40),('tea',118,566,72,60),('old',884,600,72,10),('clus',268,628,98,-8),('gold',742,648,86,20),('mini',392,600,50,20),('mini',628,604,48,-30),
-        ('cream',62,672,104,100),('rosyb',508,634,108,0),('cream',944,684,100,10),('gold',182,706,74,-60),('rosya',340,722,82,40),('tea',636,714,82,20),('clus',812,732,88,170),('mini',444,730,56,60),('rosyb',716,752,62,120)]: cv.bloom(n,x*U,y*U,r*U,o,shadow=.42)
-    cv.save(out)
-elif kind=='frame':
-    h=int(W*1.74); cv=Cv(W,h); U=W/1000; H=1740
-    def vine(pts,step=40,sz=43,w=2.4):
-        P=crv([(x*U,y*U) for x,y in pts]); cv.stem(P,w*U,1.1*U,(158,158,120)); d=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; s=step*U*.4; i=0
-        while s<d[-1]:
-            j=min(len(P)-2,np.searchsorted(d,s)); p=P[j]; a=math.atan2(P[j+1][1]-p[1],P[j+1][0]-p[0]); k=1 if i%2 else -1; u=s/d[-1]; z=(1-.35*u)*U
-            if i%6==4: L=R(56,82)*z; b=a+k*R(.6,.9); q=[p+t*L*np.array([math.cos(b+k*.4*t),math.sin(b+k*.4*t)]) for t in np.linspace(0,1,9)]; cv.stem(q,1.8*U,1.*U,(158,158,120)); [cv.leaf(*q[m],sz*.62*z,b+g*k,shadow=.2,dark=1.06) for m,g in((3,-.9),(5,.9))]; cv.bloom(('mini','bud','mini')[int(R(0,3))],*q[-1],R(15,20)*z,R(-60,60),shadow=.25)
-            else: cv.leaf(p[0],p[1],sz*R(.85,1.2)*z,a+k*R(.55,.95),dark=R(1.0,1.10),shadow=.22)
-            s+=step*U*R(.6,.9); i+=1
-        cv.leaf(*P[-1],sz*.6*U,a,'l1',shadow=.2,dark=1.06)
-    vine([(-20,600),(46,450),(36,310),(88,170),(190,86),(330,62),(470,36)]); vine([(-10,430),(84,350),(74,230),(156,128),(280,40),(400,56)],52,36)
-    vine([(1012,500),(950,372),(964,250),(905,140),(800,74),(690,58),(560,34)]); vine([(1015,350),(926,300),(934,190),(850,56),(730,34)],52,36)
-    vine([(1014,H-620),(952,H-450),(964,H-300),(908,H-160),(800,H-80),(660,H-58),(520,H-36)]); vine([(1010,H-440),(914,H-350),(926,H-220),(846,H-120),(720,H-34),(600,H-50)],52,36)
-    vine([(-12,H-500),(52,H-370),(38,H-250),(98,H-140),(210,H-76),(320,H-60),(440,H-34)]); vine([(-15,H-340),(76,H-290),(66,H-180),(160,H-54),(300,H-30)],52,36)
-    for n,x,y,r,o in[('mini',178,78,30,40),('cream',52,196,46,0),('rosyb',104,112,60,0),('tea',930,92,40,30),('mini',862,64,26,10),('mini',966,178,28,80),('mini',800,H-68,32,0),('cream',960,H-214,48,60),('rosya',896,H-118,64,20),('gold',820,H-124,36,0),('mini',44,H-172,28,0),('old',92,H-98,40,40),('mini',160,H-62,26,60)]: cv.bloom(n,x*U,y*U,r*U,o,shadow=.34)
-    cv.save(out)
-else:
-    S=W; cv=Cv(S,S); c=S/2
-    for a in(2.55,.55,-2.35,-.75): cv.leaf(c+math.cos(a)*S*.14,c+math.sin(a)*S*.14,S*.31,a,dark=R(.92,1.02))
-    cv.bloom(kind,c,c,S*.285,0,shadow=.4); cv.save(out)
+    h=int(W*.66); cv=Cv(W,h); U=W/1000; tk=1.
+    STK=[(150,'mini',255,-.16,17),(265,'rosyb',200,.22,21),(395,'cream',170,-.2,20),(560,'mini',165,.16,15),(655,'deep',205,-.12,22),(790,'tea',220,.2,19),(905,'mini',285,.05,17),(52,'deep',300,.10,20),(470,'deep',150,.05,17)]
+    bank(cv,U,h,265,[(30,'s2',330,.12,1),(95,'s4',300,.20,1),(205,'s6',330,.06,1),(300,'s3',215,.3,1),(345,'s7',185,-.25,1),(455,'s2',150,.12,-1),(600,'s4',185,.18,-1),(735,'s3',235,-.35,-1),(850,'s7',270,.16,-1),(925,'s6',370,-.10,-1),(975,'s2',350,-.16,-1),(995,'s4',240,-.1,1)]); cv.save(out)
+elif kind=='crown':                                                   # the same bed hanging from the top edge
+    rng=np.random.default_rng(77); h=int(W*.44); cv=Cv(W,h); U=W/1000; tk=.62
+    STK=[(120,'mini',240,.14,16),(300,'deep',220,-.16,19),(520,'cream',190,.12,18),(690,'mini',230,.18,15),(860,'rosyb',250,-.12,20),(960,'deep',230,.05,17)]
+    bank(cv,U,h,190,[(45,'s6',235,.10,1),(170,'s4',190,.2,1),(255,'s2',190,-.12,-1),(420,'s3',160,.3,1),(600,'s7',160,.2,-1),(760,'s2',185,.15,1),(930,'s4',215,-.15,-1),(985,'s3',230,-.3,-1)]); cv.c=cv.c[::-1].copy(); cv.a=cv.a[::-1].copy(); cv.save(out)
+else:                                                                  # one bloom per department, with a bud and a little foliage
+    S=W; cv=Cv(S,S); c=S/2; U=S/440; f=1 if kind in('rosyb','gold') else -1
+    reach(cv,{'rosyb':'s4','cream':'s2','gold':'s3','white':'s5'}[kind],c+f*20*U,c,195*U,f*.75,U,1.,f)
+    for a,L in((-2.2,108),(-1.75,84),(2.7,112),(2.15,96),(.55,104)): a=a if f==1 else math.pi-a; cv.leaf(c+math.cos(a)*62*U,c+math.sin(a)*62*U,L*U,a,('l1','l2')[int(R(0,2))],dark=R(.84,1.02),shadow=.25)
+    cv.bloom('bud' if kind=='rosyb' else 'mini',c-f*86*U,c+66*U,34*U,f*40,shadow=.35); cv.bloom(kind,c,c,102*U,0,shadow=.45); cv.save(out)
