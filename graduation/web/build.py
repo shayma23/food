@@ -10,12 +10,12 @@ def font(p):
 def img(p,w,fmt,**k):
     i=p if isinstance(p,Image.Image) else Image.open(p); i=i.resize((w,round(i.height*w/i.width)),3); b=io.BytesIO(); i.save(b,fmt,**k); return f'data:image/{fmt.lower()};base64,'+b64(b.getvalue())
 seal=Image.open(sys.argv[1]); a=seal.getchannel('A').filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.6)); seal.putalpha(a)
-A=sys.argv[2]+'/'  # folder with the rendered pink/white/blush/gold/back/front/pearl/glint PNGs
-t=open(H+'/src/page.html').read()
+A=sys.argv[2]+'/'  # folder with the PNGs from bouquet.py and pearl.py
+t=open(H+'/src/page.html').read().replace('{{LIVING}}',open(H+'/src/living.js').read())
 V=dict(F4=font('IBMPlexSansArabic-Regular.ttf'),DISP=font('MarkaziText.ttf'),SEAL=img(seal,420,'WEBP',quality=90),
- LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),BACK=img(A+'back.png',1300,'WEBP',quality=82),FRONT=img(A+'front.png',1300,'WEBP',quality=82),
- PEARL=img(A+'pearl.png',512,'WEBP',quality=82),GLINT=img(A+'glint.png',512,'WEBP',quality=60),
- **{k.upper():img(A+k+'.png',330,'WEBP',quality=86) for k in('pink','white','blush','gold')})
+ LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),PAPER=img(A+'paper.png',512,'WEBP',quality=88),GARDEN=img(A+'garden.png',1400,'WEBP',quality=84),FRAME=img(A+'frame.png',1170,'WEBP',quality=84),
+ FP=img(A+'fp.png',72,'WEBP',quality=80),FW=img(A+'fw.png',72,'WEBP',quality=80),FG=img(A+'fg.png',72,'WEBP',quality=80),
+ **{k.upper():img(A+k+'.png',420,'WEBP',quality=84) for k in('rosyb','cream','gold','white')})
 import json,subprocess,glob,tempfile,uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
