@@ -13,7 +13,8 @@ seal=Image.open(sys.argv[1]); a=seal.getchannel('A').filter(ImageFilter.MinFilte
 A=sys.argv[2]+'/'  # folder with the PNGs from bouquet.py and pearl.py
 t=open(H+'/src/page.html').read().replace('{{LIVING}}',open(H+'/src/living.js').read())
 V=dict(F4=font('IBMPlexSansArabic-Regular.ttf'),DISP=font('MarkaziText.ttf'),SEAL=img(seal,420,'WEBP',quality=90),
- LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),PAPER=img(A+'paper.png',512,'WEBP',quality=88),SILK=img(A+'silk.png',1040,'WEBP',quality=82),NOTE='data:image/svg+xml;base64,'+base64.b64encode(open(A+'note.svg','rb').read()).decode(),CARD='data:image/svg+xml;base64,'+base64.b64encode(open(A+'card.svg','rb').read()).decode())
+ LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),PAPER=img(A+'paper.png',512,'WEBP',quality=88),FRAME=img(A+'frame.png',1080,'WEBP',quality=86),GLINT=img(A+'glint.png',760,'WEBP',quality=50),CARD=img(A+'card.png',720,'WEBP',quality=86),
+ **{'D'+k.upper():img(A+'door_'+k+'.png',540,'WEBP',quality=84) for k in('ivory','green','sage','gold','blush')})
 import json,subprocess,glob,tempfile,uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
