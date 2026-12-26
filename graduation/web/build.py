@@ -10,11 +10,11 @@ def font(p):
 def img(p,w,fmt,**k):
     i=p if isinstance(p,Image.Image) else Image.open(p); i=i.resize((w,round(i.height*w/i.width)),3); b=io.BytesIO(); i.save(b,fmt,**k); return f'data:image/{fmt.lower()};base64,'+b64(b.getvalue())
 seal=Image.open(sys.argv[1]); a=seal.getchannel('A').filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.6)); seal.putalpha(a)
-A=sys.argv[2]+'/'  # folder with the rendered pink/white/blush/gold/back/front/frame/tl/tr/pearl/g0-g2 PNGs
+A=sys.argv[2]+'/'  # folder with the rendered pink/white/blush/gold/back/front/pearl/glint PNGs
 t=open(H+'/src/page.html').read()
 V=dict(F4=font('IBMPlexSansArabic-Regular.ttf'),DISP=font('MarkaziText.ttf'),SEAL=img(seal,420,'WEBP',quality=90),
- LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),FRAME=img(A+'frame.png',1170,'WEBP',quality=84),BACK=img(A+'back.png',1300,'WEBP',quality=82),FRONT=img(A+'front.png',1300,'WEBP',quality=82),
- TL=img(A+'tl.png',600,'WEBP',quality=84),TR=img(A+'tr.png',600,'WEBP',quality=84),PEARL=img(A+'pearl.png',512,'WEBP',quality=80),**{f'G{k}':img(A+f'g{k}.png',512,'WEBP',quality=60) for k in range(3)},
+ LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),BACK=img(A+'back.png',1300,'WEBP',quality=82),FRONT=img(A+'front.png',1300,'WEBP',quality=82),
+ PEARL=img(A+'pearl.png',512,'WEBP',quality=82),GLINT=img(A+'glint.png',512,'WEBP',quality=60),
  **{k.upper():img(A+k+'.png',330,'WEBP',quality=86) for k in('pink','white','blush','gold')})
 import json,subprocess,glob,tempfile,uharfbuzz as hb
 from fontTools.ttLib import TTFont

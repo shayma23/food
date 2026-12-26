@@ -1,13 +1,11 @@
-# python pearl.py outdir -> pearl.png (off-white pearl paper tile), g0..g2.png (glint tiles that take turns to twinkle)
+# python pearl.py paper-photo.jpg outdir -> pearl.png (real wrapping-paper grain, seamless, off-white), glint.png (its brightest grains)
 import sys,numpy as np
-from scipy.ndimage import gaussian_filter as G
 from PIL import Image
-o=sys.argv[1]+'/'; r=np.random.default_rng(7); n=512
-f=lambda s:(lambda x:(x-x.mean())/x.std())(G(r.standard_normal((n,n)),s,mode='wrap'))
-v=.7*f(40)+.35*f((3,9))+.7*f(.8); base=np.array([250,246,237]); im=base+v[...,None]*np.array([1.2,1.35,1.8])
-Image.fromarray(np.clip(im,0,255).astype('uint8')).save(o+'pearl.png')
-for k in range(3):
-    a=np.zeros((n,n)); m=260; a[r.integers(0,n,m),r.integers(0,n,m)]=r.uniform(.35,1,m)
-    big=np.zeros((n,n)); big[r.integers(0,n,16),r.integers(0,n,16)]=1
-    a=np.clip(a*.9+G(a,.8,mode='wrap')*2.2+G(big,1.1,mode='wrap')*7+(G(big,(.4,4),mode='wrap')+G(big,(4,.4),mode='wrap'))*5,0,1)
-    c=np.empty((n,n,4)); c[...,:3]=[(255,255,255),(226,190,112),(255,250,232)][k]; c[...,3]=a*255*[1,.75,1][k]; Image.fromarray(c.astype('uint8')).save(o+f'g{k}.png')
+from scipy.ndimage import gaussian_filter as G
+im=np.asarray(Image.open(sys.argv[1]).convert('L')).astype(float); h,w=im.shape; k=w/1200
+c=im[int(430*k):int(430*k)+640,int(300*k):int(300*k)+640]; g=c-G(c,7); g/=G(g*g,40)**.5+1e-3
+n,b=512,128; t=np.linspace(0,1,b)                                   # wrap edges with an equal-power blend
+def wrap(a): r=a[:n].copy(); s=t.reshape(-1,*[1]*(a.ndim-1)); r[:b]=a[:b]*np.sin(s*np.pi/2)+a[n:n+b]*np.cos(s*np.pi/2); return r
+g=wrap(wrap(g).T).T; g=np.clip(g,-3,3); o=sys.argv[2]+'/'
+Image.fromarray(np.clip(np.array([247,242,232])+g[...,None]*np.array([2.6,2.7,3.0]),0,255).astype('uint8')).save(o+'pearl.png')
+a=np.clip((g-1.25)/1.5,0,1); r=np.full((n,n,4),255.); r[...,2]=246; r[...,3]=a*255; Image.fromarray(r.astype('uint8')).save(o+'glint.png')
