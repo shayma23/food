@@ -13,7 +13,7 @@ seal=Image.open(sys.argv[1]); a=seal.getchannel('A').filter(ImageFilter.MinFilte
 A=sys.argv[2]+'/'  # folder with the PNGs from bouquet.py and pearl.py
 t=open(H+'/src/page.html').read().replace('{{LIVING}}',open(H+'/src/living.js').read())
 V=dict(F4=font('IBMPlexSansArabic-Regular.ttf'),DISP=font('MarkaziText.ttf'),SEAL=img(seal,420,'WEBP',quality=90),
- LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),PAPER=img(A+'paper.png',512,'WEBP',quality=88),BED=img(A+'bed.png',1292,'WEBP',quality=88),LAMP=img(A+'lamp.png',837,'WEBP',quality=90),SIDEL=img(A+'sidel.png',314,'WEBP',quality=80),SIDER=img(A+'sider.png',314,'WEBP',quality=80),MARK=img(A+'mark.png',240,'WEBP',quality=90))
+ LOGO=img(I+'logo.png',620,'WEBP',quality=90),TITLE=img(I+'title.png',1100,'WEBP',quality=80),PAPER=img(A+'paper.png',512,'WEBP',quality=88),SILK=img(A+'silk.png',1040,'WEBP',quality=82),NOTE='data:image/svg+xml;base64,'+base64.b64encode(open(A+'note.svg','rb').read()).decode(),CARD='data:image/svg+xml;base64,'+base64.b64encode(open(A+'card.svg','rb').read()).decode())
 import json,subprocess,glob,tempfile,uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen

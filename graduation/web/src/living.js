@@ -8,7 +8,7 @@ const pot=im.width==im.height&&!(im.width&im.width-1);if(pot)g.generateMipmap(g.
 const tilt={x:0,y:0};addEventListener('deviceorientation',e=>{if(e.gamma!=null){tilt.x=Math.max(-1,Math.min(1,e.gamma/35));tilt.y=Math.max(-1,Math.min(1,(e.beta-45)/35))}});
 const loops=[];
 {const c=$('#paper');c.dataset.raw=1;let ok=false;const X=glx(c,`varying vec2 v;uniform sampler2D t;uniform vec2 r;uniform float k,T,S;uniform vec2 q;
-void main(){vec2 px=vec2(v.x*r.x,(1.-v.y)*r.y)/k;vec4 m=texture2D(t,px/vec2(168.,-168.));vec2 n=vec2(0.);n.y=-n.y;float gr=(m.b-.5)*2.;
+void main(){vec2 px=vec2(v.x*r.x,(1.-v.y)*r.y)/k;vec4 m=texture2D(t,px/vec2(168.,-168.));vec2 n=m.rg*2.-1.;n.y=-n.y;float gr=(m.b-.5)*2.;
 vec2 w=px/390.;float a=w.x*.75+w.y*1.05-S*.0016+q.x*.7+q.y*.5;
 float s1=sin(a*2.6-T*.33+.6*sin(w.y*1.7+T*.17)),s2=sin(a*1.35+w.x*1.2+T*.21+1.7);
 float li=.55*s1+.45*s2;float sh=smoothstep(.35,1.,li);
