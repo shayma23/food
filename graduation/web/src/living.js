@@ -4,11 +4,11 @@ function glx(c,fs,src,onload){const g=c.getContext('webgl',{alpha:true,premultip
 g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'p');g.vertexAttribPointer(g.getAttribLocation(P,'p'),2,g.FLOAT,false,0,0);
 const L={},u=n=>L[n]??(L[n]=g.getUniformLocation(P,n)),im=new Image();im.onload=()=>{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!c.dataset.raw);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);
 const pot=im.width==im.height&&!(im.width&im.width-1);if(pot)g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,pot?g.LINEAR_MIPMAP_LINEAR:g.LINEAR);for(const w of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,w,pot?g.REPEAT:g.CLAMP_TO_EDGE);onload()};im.src=src;return{g,u}}
-// gift-wrapping paper: real grain + embossed lattice, light travels with time, scroll and phone tilt
+// gift-wrapping paper: real grain + light travels with time, scroll and phone tilt
 const tilt={x:0,y:0};addEventListener('deviceorientation',e=>{if(e.gamma!=null){tilt.x=Math.max(-1,Math.min(1,e.gamma/35));tilt.y=Math.max(-1,Math.min(1,(e.beta-45)/35))}});
 const loops=[];
 {const c=$('#paper');c.dataset.raw=1;let ok=false;const X=glx(c,`varying vec2 v;uniform sampler2D t;uniform vec2 r;uniform float k,T,S;uniform vec2 q;
-void main(){vec2 px=vec2(v.x*r.x,(1.-v.y)*r.y)/k;vec4 m=texture2D(t,px/vec2(168.,-168.));vec2 n=m.rg*2.-1.;n.y=-n.y;float gr=(m.b-.5)*2.;
+void main(){vec2 px=vec2(v.x*r.x,(1.-v.y)*r.y)/k;vec4 m=texture2D(t,px/vec2(168.,-168.));vec2 n=vec2(0.);n.y=-n.y;float gr=(m.b-.5)*2.;
 vec2 w=px/390.;float a=w.x*.75+w.y*1.05-S*.0016+q.x*.7+q.y*.5;
 float s1=sin(a*2.6-T*.33+.6*sin(w.y*1.7+T*.17)),s2=sin(a*1.35+w.x*1.2+T*.21+1.7);
 float li=.55*s1+.45*s2;float sh=smoothstep(.35,1.,li);
